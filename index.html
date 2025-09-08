@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshith Vadlamudi - Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+            color: #e2e8f0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .resume-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #2d3748;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #4a5568;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #a0aec0;
+            margin-top: 0.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .section {
+            margin-top: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #4a5568;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            background-color: #4a5568;
+            border-radius: 0.5rem;
+            border: 1px solid #4a5568;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-item h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .skill-item p {
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+            margin-top: 0.5rem;
+        }
+
+        .loader-icon {
+            display: inline-block;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top: 2px solid #fff;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #summary-text {
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        .copied-message {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            background-color: #22c55e;
+            color: white;
+            border-radius: 0.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+            font-size: 0.875rem;
+        }
+        
+        .copied-message.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <div class="header">
+            <h1>Harshith Vadlamudi</h1>
+            <p class="text-lg">Full-Stack Developer & Security Enthusiast</p>
+            <div class="contact-info">
+                <p>Email: <a id="email-link" class="text-blue-400 hover:text-blue-600" href="mailto:hv329@nau.edu">hv329@nau.edu</a></p>
+                <button id="copy-email-btn" class="text-blue-400 hover:text-blue-600 focus:outline-none" aria-label="Copy email">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
+                        <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 013 3v11a3 3 0 01-3 3H6a3 3 0 01-3-3V5a3 3 0 013-3h2.5a.5.5 0 010 1H6a.5.5 0 00-.5.5v11.5a.5.5 0 00.5.5h8a.5.5 0 00.5-.5V5.5a.5.5 0 00-.5-.5H14a1 1 0 01-1 1h-2a1 1 0 110-2h2a1 1 0 011 1z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p id="summary-text" class="text-gray-200">
+                Full-stack developer and security enthusiast with a robust skill set spanning multiple programming languages and administrative environments. Experienced in building and securing web and mobile applications, leveraging cloud platforms, and automating tasks with scripting. Passionate about applying technical knowledge to solve complex challenges and contribute to innovative projects.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Skills</h2>
+            <ul class="skill-list">
+                <li class="skill-item">
+                    <h3>Python</h3>
+                    <p id="python-desc">Proficient in Python for backend development, scripting, data analysis, and automation, with a focus on writing clean, efficient, and maintainable code.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>HTML, CSS, JS, PHP</h3>
+                    <p id="web-dev-desc">Skilled in creating dynamic and responsive web applications using the core technologies of HTML, CSS, JavaScript, and PHP for both front-end and back-end logic.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>Mobile App Development</h3>
+                    <p id="mobile-desc">Experienced in developing and deploying mobile applications, with knowledge of platform-specific frameworks and modern development practices.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>Web Penetration</h3>
+                    <p id="penetration-desc">Knowledgeable in identifying and exploiting vulnerabilities in web applications to enhance security and protect against cyber threats.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>Ruby</h3>
+                    <p id="ruby-desc">Competent in using Ruby for web development, scripting, and various projects, with a strong understanding of its object-oriented principles.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>Bash</h3>
+                    <p id="bash-desc">Adept at writing shell scripts to automate system administration tasks, manage file systems, and streamline development workflows on Linux and Unix-like systems.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>C/C++</h3>
+                    <p id="c-cpp-desc">Solid foundation in C/C++ for low-level programming, system development, and performance-critical applications.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>Linux</h3>
+                    <p id="linux-desc">Proficient in navigating and managing Linux environments, including system configuration, command-line operations, and troubleshooting.</p>
+                </li>
+                <li class="skill-item">
+                    <h3>Admin (AWS/Azure/Hostinger)</h3>
+                    <p id="admin-desc">Skilled in cloud administration, managing deployments, and configuring services on major platforms like AWS, Azure, and Hostinger to ensure scalable and reliable infrastructure.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="copied-message" class="copied-message">Email copied!</div>
+
+    <script type="module">
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copiedMessage = document.getElementById('copied-message');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const email = "hv329@nau.edu";
+            navigator.clipboard.writeText(email).then(() => {
+                copiedMessage.classList.add('visible');
+                setTimeout(() => {
+                    copiedMessage.classList.remove('visible');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        });
+
+    </script>
+</body>
+</html>
